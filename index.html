@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UEC747 Quiz Prep</title>
+<style>
+:root{--bg:#fbfbfd;--fg:#1d1f24;--muted:#5b6170;--card:#fff;--line:#e3e6ec;--accent:#2457c5;--accent-bg:#eef3fd;--ok:#1d7a46;--ok-bg:#eaf7ef;--warn:#9a5b00;--warn-bg:#fff6e5}
+@media (prefers-color-scheme:dark){:root{--bg:#121418;--fg:#e7e9ee;--muted:#a0a6b3;--card:#1a1d23;--line:#2c313a;--accent:#7ea6ff;--accent-bg:#1d2638;--ok:#6fd39a;--ok-bg:#16291f;--warn:#ffc266;--warn-bg:#2e2412}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--accent-bg);border-bottom:1px solid var(--line);padding:28px 16px 20px}
+header .wrap,main{max-width:900px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 16px}
+nav a{display:inline-block;margin-right:14px;color:var(--accent);text-decoration:none;font-size:.92rem;font-weight:600}
+main{padding:8px 16px 60px}
+h2{margin:40px 0 10px;padding-top:8px;font-size:1.35rem;border-top:2px solid var(--line)}
+h3{margin:22px 0 6px;font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.tip{background:var(--warn-bg);border-color:transparent;color:var(--fg)}
+.tip b{color:var(--warn)}
+ol,ul{padding-left:1.3em;margin:6px 0}
+li{margin:3px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-bg)}
+code,.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--accent-bg);padding:1px 5px;border-radius:4px}
+details{border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--card)}
+summary{cursor:pointer;padding:9px 12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+.ans{padding:2px 14px 10px 30px;color:var(--ok)}
+.ans b{color:var(--ok)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.small{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>UEC747 Antenna &amp; Wave Propagation: Quiz Prep</h1>
+<p>Built from Lecture 1, Lecture 4, Lecture 11 and Lectures 18–20 slides. Short notes, key numbers, 100 practice questions with click-to-reveal answers.</p>
+</div></header>
+<nav>
+<a href="#plan">Plan</a><a href="#l11">L11 Parameters</a><a href="#l18">L18–20 Dipoles</a><a href="#l1">L1 Maxwell</a><a href="#l4">L4 Vectors</a><a href="#mcq">40 MCQs</a><a href="#setA">Set A</a><a href="#setB">Set B Numericals</a><a href="#setC">Set C Vectors</a><a href="#last">Last 10 min</a>
+</nav>
+<main>
+
+<h2 id="plan">1-hour plan</h2>
+<table>
+<tr><th>Time</th><th>Do</th></tr>
+<tr><td>0–10 min</td><td>Read the four lecture sections once. Focus on the tables and bold numbers.</td></tr>
+<tr><td>10–40 min</td><td>Do Set A and Set B without opening the answers. Write each answer down.</td></tr>
+<tr><td>40–50 min</td><td>Open the answers, check, and re-read the topic for every one you got wrong.</td></tr>
+<tr><td>50–60 min</td><td>Set C and the 40 MCQs as rapid recall. Then the "Last 10 min" list out loud.</td></tr>
+</table>
+<p class="small">Study order by importance: Lecture 11 → Lectures 18–20 → Lecture 1 → Lecture 4.</p>
+
+<h2 id="l11">Lecture 11: Antenna parameters (most important)</h2>
+<div class="card"><ol>
+<li><b>Steradian:</b> a 3-D angle. A full sphere is <b>4π sr</b>; a hemisphere is 2π sr. (A full circle is 2π rad.)</li>
+<li><b>Radiation intensity U:</b> power per steradian, in <b>W/sr</b>. It does not depend on distance.</li>
+<li><b>Isotropic antenna:</b> radiates equally everywhere. It is imaginary, has <b>D = 1</b>, and is the reference for dBi.</li>
+<li><b>Directivity:</b> how focused the beam is. <span class="f">D = 4πU / P_rad</span>.</li>
+<li><b>Gain:</b> directivity after losses. <span class="f">G = e_cd · D</span>, with <span class="f">e_cd = R_r/(R_r + R_L)</span>. Absolute gain also includes mismatch: <span class="f">G_abs = (1−|Γ|²)·G</span>.</li>
+<li><b>Total efficiency:</b> <span class="f">e₀ = e_r · e_c · e_d</span>, where <span class="f">e_r = 1 − |Γ|²</span>.</li>
+<li><b>HPBW:</b> beam width at half power (−3 dB, 0.707 of field). <b>FNBW:</b> width between first nulls. FNBW/2 ≈ HPBW.</li>
+<li><b>Lobes:</b> major lobe has the maximum; side lobe is next to it and is the largest minor lobe; back lobe is about 180° from the main lobe.</li>
+<li><b>Field regions:</b> reactive near field → radiating near field (Fresnel) → far field (Fraunhofer) from <b>R &gt; 2D²/λ</b>.</li>
+<li><b>Omnidirectional:</b> non-directional in azimuth, directional in elevation.</li>
+<li><b>Polarization:</b> the curve traced by the E-field tip. Linear and circular are special cases of elliptical.
+ <ul><li>Circular: two orthogonal components, <b>equal magnitudes</b>, phase difference an <b>odd multiple of 90°</b>.</li>
+ <li>Linear: one component, or phase difference nπ.</li>
+ <li>Axial ratio: circular = 1, linear = ∞.</li>
+ <li><b>PLF = cos²ψ</b>. Aligned = 1, 45° = ½ (−3 dB), orthogonal = 0. RHCP vs LHCP gives the minimum.</li>
+ <li>Antenna polarization is defined in <b>transmit</b> mode.</li></ul></li>
+<li><b>Bandwidth:</b> high Q = narrowband. <span class="f">Q = fc/(f₂ − f₁)</span>. Broadband is quoted as a ratio (10:1), narrowband as a %.</li>
+<li><b>Conjugate matching:</b> maximum power transfer, but only <b>half</b> the captured power reaches the load.</li>
+<li><b>Effective area:</b> <span class="f">A_em = (λ²/4π)·D₀</span>. Isotropic: λ²/4π. Short dipole: <b>0.119λ²</b>. A wire dipole's effective area is far larger than its physical area.</li>
+<li><b>Friis:</b> <span class="f">Pr/Pt = Gt·Gr·(λ/4πR)²</span>. (λ/4πR)² is the <b>free-space loss factor</b>.</li>
+<li><b>RCS:</b> monostatic = transmitter and receiver together; bistatic = apart. Depends more on <b>shape</b> than size.</li>
+<li><b>Antenna temperature:</b> the noise the antenna picks up (not its physical temperature). <span class="f">Noise power = k·T_A·B</span>, k = 1.38×10⁻²³ J/K. Ground ≈ 300 K, zenith sky ≈ 5 K, horizon sky ≈ 100–150 K.</li>
+</ol></div>
+<h3>Formulas</h3>
+<div class="card"><ul>
+<li>Kraus: <span class="f">D₀ ≈ 41,253 / (θ₁° · θ₂°)</span></li>
+<li>Tai &amp; Pereira: <span class="f">D₀ ≈ 72,815 / (θ₁² + θ₂²)</span> (degrees)</li>
+<li>Beam solid angle: <span class="f">D₀ = 4π / Ω_A</span></li>
+<li><span class="f">Γ = (Z_in − Z₀)/(Z_in + Z₀)</span>, <span class="f">VSWR = (1+|Γ|)/(1−|Γ|)</span></li>
+<li>0 dBd = <b>2.15 dBi</b></li>
+</ul></div>
+<table>
+<tr><th>U pattern</th><th>D₀</th><th>Antenna</th></tr>
+<tr><td>constant</td><td>1</td><td>isotropic</td></tr>
+<tr><td>sinθ</td><td>1.27</td><td>no specific antenna</td></tr>
+<tr><td>sin²θ</td><td><b>1.5 (1.76 dB)</b></td><td>infinitesimal dipole</td></tr>
+<tr><td>sin³θ</td><td>1.67</td><td>λ/2 dipole (slide approximation)</td></tr>
+<tr><td>cosθ (upper hemisphere)</td><td>4</td><td>Example 2.7</td></tr>
+</table>
+
+<h2 id="l18">Lectures 18–20: Dipole antennas</h2>
+<div class="card"><ol>
+<li><b>Infinitesimal dipole:</b> l ≤ <b>λ/50</b>. <span class="f">Rr = 80π²(l/λ)²</span>, D = <b>1.5</b>, A_em = <b>0.119λ²</b>, HPBW <b>90°</b>.</li>
+<li><b>Small dipole:</b> λ/50 &lt; l ≤ λ/10, triangular current. Fields are ½ and Rr is ¼ of the infinitesimal dipole: <span class="f">Rr = 20π²(l/λ)²</span>. Same pattern and directivity.</li>
+<li><b>Radian distance:</b> r = <b>λ/2π</b> (kr = 1). Inside it, reactive energy dominates.</li>
+<li><b>Near field (kr ≪ 1):</b> E and H in quadrature, no real power flow.</li>
+<li><b>Far field (kr ≫ 1):</b> only Eθ and Hφ remain; TEM wave with <b>E/H = η = 377 Ω</b>; fields fall as 1/r.</li>
+<li><b>Far field starts</b> at <b>r ≥ 2l²/λ</b> (phase error ≤ π/8 = 22.5°).</li>
+<li><b>Finite dipole:</b> sinusoidal current, zero at the ends. <b>Total field = element factor × space factor</b> (pattern multiplication).</li>
+<li><b>Half-wave dipole:</b> <b>Z_in = 73 + j42.5 Ω</b>, D₀ = <b>1.643 (2.15 dB)</b>, A_em = <b>0.13λ²</b>, Cin(2π) = 2.435, first resonance at l ≈ 0.47–0.48λ.</li>
+<li><b>λ/4 monopole:</b> half of the dipole: <b>Z_in = 36.5 + j21.25 Ω</b>. Used in portable devices; dipoles are used in base-station arrays.</li>
+<li><b>Dipole length = multiple of λ:</b> R_in → ∞ in theory (input current is zero).</li>
+<li><b>Image theory (perfect conductor):</b> vertical dipole image has the <b>same</b> polarity (+1); horizontal dipole image is <b>opposite</b> (−1). A horizontal dipole at h = 0 is shorted and does not radiate.</li>
+<li><b>Vertical dipole over ground:</b> D = 3 at h = 0; maximum <b>D = 6.566 at h = 0.4585λ</b>.</li>
+<li><b>Rayleigh smooth-surface criterion:</b> <span class="f">h &lt; λ/(8 sinψ)</span>.</li>
+<li><b>Approx. input resistance</b> (example 4.4): 50 Ω needs l ≈ 0.422λ (approx. formula) or 0.4363λ (exact).</li>
+</ol></div>
+<table>
+<tr><th>Dipole length</th><th>λ/50</th><th>λ/4</th><th>λ/2</th><th>3λ/4</th><th>λ</th></tr>
+<tr><td>HPBW</td><td>90°</td><td>87°</td><td>78°</td><td>64°</td><td>47.8°</td></tr>
+</table>
+<p class="small">Longer dipole = narrower beam. Once l &gt; λ, extra lobes appear and directivity drops.</p>
+
+<h2 id="l1">Lecture 1: Maxwell's equations and potentials</h2>
+<div class="card"><ol>
+<li><b>Gauss's law:</b> <span class="f">∇·D = ρ</span>. Charge creates electric flux.</li>
+<li><b>Magnetic Gauss's law:</b> <span class="f">∇·B = 0</span>. No magnetic monopoles; flux lines always form closed loops.</li>
+<li><b>Faraday's law:</b> <span class="f">∇×E = −∂B/∂t</span>. The minus sign is <b>Lenz's law</b>. A time-varying E-field is <b>non-conservative</b>.</li>
+<li><b>Ampère–Maxwell:</b> <span class="f">∇×H = J + ∂D/∂t</span>. ∂D/∂t is the <b>displacement current</b>, added to agree with the continuity equation.</li>
+<li><b>Continuity:</b> <span class="f">∇·J = −∂ρ/∂t</span>. For steady currents ∇·J = 0, which gives KCL.</li>
+<li><b>Constants:</b> ε₀ = 8.85×10⁻¹² F/m, <b>μ₀ = 4π×10⁻⁷ H/m</b>.</li>
+<li><b>Units:</b> E in V/m, D in C/m², H in A/m, B in Wb/m² (tesla).</li>
+<li><b>Waves:</b> γ = α + jβ; α in Np/m, β in rad/m (wave number). <span class="f">λ = 2π/β</span>, <span class="f">v = ω/β</span>.</li>
+<li><b>Potentials:</b> A comes from electric current J; F comes from magnetic current M. B = ∇×A. Lorenz gauge: <span class="f">∇·A = −jωμεφ</span>. Helmholtz: <span class="f">∇²A + k²A = −μJ</span>. Time-varying solution = static solution × <b>e^(−jkr)</b>.</li>
+<li><b>Duality:</b> A↔F, J↔M, ε↔μ, <b>η↔1/η</b>.</li>
+<li><b>Analysis:</b> sources → fields. <b>Synthesis:</b> fields → sources.</li>
+<li><b>Capacitor example:</b> displacement current between the plates equals the conduction current in the wire.</li>
+</ol></div>
+
+<h2 id="l4">Lecture 4: Coordinates, vectors and antenna basics</h2>
+<div class="card"><ol>
+<li>Antennas are analysed in <b>spherical</b> coordinates: θ from 0 to π, φ from 0 to 2π.</li>
+<li>Volume elements: cylindrical <span class="f">ρ dρ dφ dz</span>; spherical <span class="f">r² sinθ dr dθ dφ</span>.</li>
+<li>Position vectors are always written with Cartesian base vectors.</li>
+<li><b>Dot product:</b> scalar; 0 when vectors are at 90°. <b>Cross product:</b> vector; not commutative, not associative, but distributive.</li>
+<li>BAC-CAB: <span class="f">A×(B×C) = B(A·C) − C(A·B)</span>.</li>
+<li><b>Gradient:</b> vector pointing in the direction of maximum increase. <b>Divergence:</b> scalar; positive = source, negative = sink. <b>Curl:</b> rotation; vorticity = 2ω.</li>
+<li><b>Solenoidal:</b> ∇·A = 0. <b>Conservative / irrotational:</b> ∇×A = 0.</li>
+<li><b>Gauss divergence theorem:</b> ∮A·dS = ∫∇·A dv. <b>Stokes:</b> ∮A·dl = ∫(∇×A)·dS.</li>
+<li><b>Antenna:</b> transducer between guided waves and free space (377 Ω). <span class="f">Z_A = (R_L + R_r) + jX_A</span>. Maximum power needs conjugate matching.</li>
+<li>Radiation needs <b>accelerating charge</b>. Uniform velocity on a straight infinite wire gives no radiation.</li>
+<li>Flared two-wire line → <b>dipole</b>. Flared waveguide → <b>horn</b>. Waveguides: 0.4–350 GHz.</li>
+<li><b>Reciprocity</b> needs a linear, passive, isotropic medium.</li>
+</ol></div>
+
+<div class="card tip"><b>Slide errors to know:</b> slide 104 of Lecture 11 prints G₀ = 1.967; the correct value is <b>1.697</b>. The Lecture 18–20 slides are titled "Lecture 13"; that is only a label mistake.</div>
+
+<div class="toolbar"><button onclick="toggleAll(true)">Show all answers</button><button onclick="toggleAll(false)">Hide all answers</button></div>
+
+<h2 id="mcq">40 MCQs</h2>
+<div id="mcqList"></div>
+
+<h2 id="setA">Set A: Concepts (30)</h2>
+<div id="setAList"></div>
+
+<h2 id="setB">Set B: Numericals (20)</h2>
+<div id="setBList"></div>
+
+<h2 id="setC">Set C: Vectors and fields (10)</h2>
+<div id="setCList"></div>
+
+<h2 id="last">Last 10 minutes: say these out loud</h2>
+<div class="card"><ul>
+<li>D values: isotropic 1, infinitesimal dipole 1.5, λ/2 dipole 1.643.</li>
+<li>HPBW: λ/50 → 90°, λ/2 → 78°, λ → 47.8°.</li>
+<li>λ/2 dipole 73 + j42.5 Ω; λ/4 monopole 36.5 + j21.25 Ω.</li>
+<li>Far field 2D²/λ; radian distance λ/2π.</li>
+<li>G = e·D; A_em = λ²D/4π; Friis Pr/Pt = GtGr(λ/4πR)².</li>
+<li>PLF = cos²ψ; axial ratio circular 1, linear ∞.</li>
+<li>Maxwell: ∇·D = ρ, ∇·B = 0, ∇×E = −∂B/∂t, ∇×H = J + ∂D/∂t.</li>
+<li>Rr: infinitesimal 80π²(l/λ)², small 20π²(l/λ)².</li>
+</ul></div>
+<p class="small">Good luck!</p>
+</main>
+
+<script>
+const MCQ = [
+["Solid angle of a full sphere","4π sr"],["Unit of radiation intensity","W/sr"],["Directivity of an isotropic antenna","1"],
+["D of an infinitesimal dipole","1.5 (1.76 dB)"],["D of a λ/2 dipole","1.643 (2.15 dBi)"],["HPBW is measured at","−3 dB (half power)"],
+["HPBW of a λ/2 dipole","78°"],["HPBW of an infinitesimal dipole","90°"],["Far field begins at","2D²/λ"],["Radian distance","λ/2π"],
+["Kraus formula","41,253 / (θ₁θ₂)"],["G₀ =","e_cd × D₀"],["Total efficiency e₀ =","e_r · e_c · e_d"],["0 dBd =","2.15 dBi"],
+["Axial ratio of linear polarization","∞"],["Axial ratio of circular polarization","1"],["PLF for a 45° mismatch","½ (−3 dB)"],
+["PLF for orthogonal polarization","0"],["RHCP antenna receiving an LHCP wave","Minimum power"],["High-Q antenna","Narrowband"],
+["Effective area of an isotropic antenna","λ²/4π"],["A_em of a short dipole","0.119λ²"],["Free-space loss factor in Friis","(λ/4πR)²"],
+["Noise power","k·T_A·B"],["Sky temperature at zenith","≈ 5 K"],["Z_in of a λ/2 dipole","73 + j42.5 Ω"],["Z_in of a λ/4 monopole","36.5 + j21.25 Ω"],
+["Rr of an infinitesimal dipole","80π²(l/λ)²"],["Rr of a small dipole vs infinitesimal","¼"],["Infinitesimal dipole length limit","l ≤ λ/50"],
+["Far-field E/H =","η (377 Ω)"],["Image of a horizontal dipole over a perfect conductor","Opposite polarity (−1)"],
+["Maximum D of a vertical dipole over ground","6.566 at h = 0.4585λ"],["∇·B = 0 means","No magnetic monopoles"],
+["Displacement current density","∂D/∂t"],["Minus sign in Faraday's law","Lenz's law"],["μ₀ =","4π×10⁻⁷ H/m"],["Dual of η","1/η"],
+["Coordinate system used for antennas","Spherical"],["∇·A = 0 means the field is","Solenoidal"]];
+const A = [
+["Radiation intensity depends on distance r. True or false?","False. U is independent of r."],
+["Which lobe contains the maximum radiation?","Major (main) lobe."],["The lobe about 180° from the main beam is called the ___.","Back lobe."],
+["In which region does the pattern shape not depend on distance?","Far field (Fraunhofer)."],["In which region is the energy mostly reactive (stored)?","Reactive near field."],
+["An omnidirectional antenna is non-directional in which plane?","Azimuth."],["What does HPBW mean on a field pattern (not a power pattern)?","Points where the field is 0.707 of maximum."],
+["Does gain include mismatch loss? Does absolute gain?","Gain does not. Absolute gain does."],["If perfectly matched, how does absolute gain compare with gain?","They are equal."],
+["Circular polarization needs equal magnitudes and a phase difference of ___.","An odd multiple of 90° (π/2)."],["Linear polarization needs a phase difference of ___.","nπ (0° or 180°), or only one component."],
+["In which mode is antenna polarization defined?","Transmit mode."],["Is a broadband antenna's bandwidth given as a ratio or a percentage?","Ratio (e.g. 10:1)."],
+["Does a low-Q antenna have a narrow or wide bandwidth?","Wide."],["Under conjugate matching in receive mode, what fraction of captured power reaches the load?","Half."],
+["Is the effective area of a short wire dipole larger or smaller than its physical area?","Larger."],["Does RCS depend more on shape or size?","Shape."],
+["What is antenna temperature a measure of?","The noise the antenna picks up, not its physical temperature."],["In the far field of a dipole, which field components remain?","Eθ and Hφ."],
+["In the near field (kr ≪ 1), are E and H in phase or in quadrature?","In quadrature, so there is no real power flow."],
+["Beyond the radian sphere, is the power mainly reactive or real?","Real (radiated) power."],["What happens to the number of lobes when dipole length exceeds λ?","It increases, and directivity drops."],
+["A horizontal dipole at height 0 above a perfect conductor radiates ___.","Nothing; it is shorted."],["Image polarity of a vertical dipole above a perfect conductor?","Same polarity (+1)."],
+["Why can't dipole reactance be found from the closed-sphere power integral?","Wθ (the reactive term) is ignored there; the EMF method is used instead."],
+["Which Maxwell equation shows magnetic flux lines are closed?","∇·B = 0."],["Why did Maxwell add displacement current?","To make Ampère's law agree with the continuity equation."],
+["A time-varying E-field is conservative. True or false?","False."],["Which potential is used for magnetic current sources?","F."],
+["Fields given, find the source: analysis or synthesis?","Synthesis."]];
+const B = [
+["HPBWs are 30° and 60°. D₀ by Kraus (and in dB)?","41,253 / (30×60) = 22.9 → 13.6 dB."],["Same beam, D₀ by Tai & Pereira?","72,815 / (900 + 3600) = 16.2."],
+["73 Ω dipole on a 50 Ω line: |Γ| and VSWR?","Γ = 23/123 = 0.187; VSWR = 1.187/0.813 = 1.46."],["VSWR = 2: |Γ| and e_r?","|Γ| = 1/3; e_r = 1 − 1/9 = 0.889."],
+["Rr = 73 Ω, R_L = 2 Ω: radiation efficiency?","73/75 = 0.973 (97.3%)."],["D₀ = 1.5, e_cd = 0.9: gain?","1.35."],
+["D₀ = 10 at λ = 0.1 m: A_em?","(0.01 × 10)/(4π) = 0.0080 m²."],["1 m antenna at 3 GHz: where does the far field start?","λ = 0.1 m → 2(1)²/0.1 = 20 m."],
+["Radian distance at 300 MHz?","λ = 1 m → 1/2π = 0.159 m."],["Rr of infinitesimal dipole, l = λ/50?","80π²/2500 = 0.316 Ω."],
+["Rr of small dipole, l = λ/20?","20π²/400 = 0.49 Ω."],["Friis: Pt = 1 W, Gt = Gr = 10 dB, λ = 0.1 m, R = 1 km. Pr in dBm?","Path loss = 20 log(4πR/λ) = 102 dB → 30 + 10 + 10 − 102 = −52 dBm."],
+["Noise power for T_A = 300 K, B = 1 MHz?","1.38×10⁻²³ × 300 × 10⁶ = 4.14×10⁻¹⁵ W."],["PLF for polarizations 60° apart (and dB)?","cos²60° = 0.25 = −6 dB."],
+["Solid angle of a hemisphere?","2π sr."],["Ω_A = 1 sr: D₀?","4π = 12.57."],["Length of a λ/2 dipole at 100 MHz?","λ = 3 m → 1.5 m."],
+["λ = 2 m: β?","2π/2 = π rad/m."],["Convert 1 W and 10 mW to dBm.","30 dBm and 10 dBm."],["D = 100 in dBi?","20 dBi."]];
+const C = [
+["Unit vector of (3, 4, 0)?","(0.6, 0.8, 0)."],["(1, 2, 3)·(4, 5, 6) = ?","4 + 10 + 18 = 32."],["a_x × a_y = ?","a_z."],
+["∇·(x a_x + y a_y + z a_z) = ?","3."],["Curl of that same field?","0."],["Gradient of x² + y² at (1, 1)?","(2, 2, 0)."],
+["Point (0, 0, 5): r and θ?","r = 5, θ = 0."],["Point (3, 4, z): ρ?","5."],["Is the cross product commutative?","No. A×B = −B×A."],
+["Which theorem converts a closed line integral into a surface integral?","Stokes' theorem."]];
+function render(id, list){
+  const el=document.getElementById(id);
+  list.forEach(([q,a],i)=>{
+    const d=document.createElement('details');
+    d.innerHTML=`<summary><b>${i+1}.</b> ${q}</summary><div class="ans"><b>Answer:</b> ${a}</div>`;
+    el.appendChild(d);
+  });
+}
+render('mcqList',MCQ);render('setAList',A);render('setBList',B);render('setCList',C);
+function toggleAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);}
+</script>
+</body>
+</html>
