@@ -43,10 +43,10 @@ button:hover{border-color:var(--accent)}
 <body>
 <header><div class="wrap">
 <h1>UEC747 Antenna &amp; Wave Propagation: Quiz Prep</h1>
-<p>Built from Lecture 1, Lecture 4, Lecture 11 and Lectures 18–20 slides. Short notes, key numbers, 100 practice questions with click-to-reveal answers.</p>
+<p>Built from Lecture 1, Lecture 4, Lecture 11 and Lectures 18–20 slides. Short notes, key numbers, 223 practice questions (113 MCQs, 70 numericals) with click-to-reveal answers.</p>
 </div></header>
 <nav>
-<a href="#plan">Plan</a><a href="#l11">L11 Parameters</a><a href="#l18">L18–20 Dipoles</a><a href="#l1">L1 Maxwell</a><a href="#l4">L4 Vectors</a><a href="#mcq">40 MCQs</a><a href="#setA">Set A</a><a href="#setB">Set B Numericals</a><a href="#setC">Set C Vectors</a><a href="#last">Last 10 min</a>
+<a href="#plan">Plan</a><a href="#l11">L11 Parameters</a><a href="#l18">L18–20 Dipoles</a><a href="#l1">L1 Maxwell</a><a href="#l4">L4 Vectors</a><a href="#mcq">40 MCQs</a><a href="#setA">Set A</a><a href="#setB">Set B Numericals</a><a href="#setC">Set C Vectors</a><a href="#mcq2">MCQ Bank 2</a><a href="#setD">Set D Numericals</a><a href="#last">Last 10 min</a>
 </nav>
 <main>
 
@@ -173,6 +173,14 @@ button:hover{border-color:var(--accent)}
 <h2 id="setC">Set C: Vectors and fields (10)</h2>
 <div id="setCList"></div>
 
+<h2 id="mcq2">MCQ Bank 2: with options (73)</h2>
+<p class="small">Pick an option first, then open the answer.</p>
+<div id="mcq2List"></div>
+
+<h2 id="setD">Set D: More numericals (50)</h2>
+<p class="small">Grouped by topic. Each answer shows the working.</p>
+<div id="setDList"></div>
+
 <h2 id="last">Last 10 minutes: say these out loud</h2>
 <div class="card"><ul>
 <li>D values: isotropic 1, infinitesimal dipole 1.5, λ/2 dipole 1.643.</li>
@@ -235,6 +243,156 @@ const C = [
 ["∇·(x a_x + y a_y + z a_z) = ?","3."],["Curl of that same field?","0."],["Gradient of x² + y² at (1, 1)?","(2, 2, 0)."],
 ["Point (0, 0, 5): r and θ?","r = 5, θ = 0."],["Point (3, 4, z): ρ?","5."],["Is the cross product commutative?","No. A×B = −B×A."],
 ["Which theorem converts a closed line integral into a surface integral?","Stokes' theorem."]];
+const M2 = [
+// Lecture 1
+["Unit of electric flux density D",["V/m","C/m²","A/m","T"],1],
+["Unit of magnetic field intensity H",["A/m","Wb/m²","V/m","H/m"],0],
+["Permittivity of free space ε₀",["4π×10⁻⁷ F/m","8.85×10⁻¹² F/m","8.85×10⁻¹² H/m","1/(4π) F/m"],1],
+["Faraday's law in point form",["∇×H = J","∇·D = ρ","∇×E = −∂B/∂t","∇·B = 0"],2],
+["∇·J = 0 for steady currents leads to",["Ohm's law","KVL","KCL","Lenz's law"],2],
+["Unit of phase constant β",["Np/m","rad/m","m/s","1/s"],1],
+["Unit of attenuation constant α",["Np/m","rad/m","dB/s","m"],0],
+["Lorenz gauge condition",["∇·A = 0","∇·A = −jωμεφ","∇×A = 0","∇·A = jωA"],1],
+["Helmholtz equation for F",["∇²F + k²F = −μJ","∇²F + k²F = −εM","∇²F = 0","∇²F − k²F = M"],1],
+["Dual of J",["A","F","M","H"],2],
+["Duality applies when two equations have",["same units","same mathematical form","same source","same frequency"],1],
+["Outward-travelling solution chosen for A",["e^(+jkr)/r","e^(−jkr)/r","r·e^(−jkr)","1/r²"],1],
+// Lecture 4
+["Surfaces defining spherical coordinates",["3 planes","2 planes + cylinder","sphere + plane + cone","2 spheres + plane"],2],
+["Surfaces defining cylindrical coordinates",["3 planes","2 planes + cylinder","sphere + cone + plane","3 cylinders"],1],
+["Range of φ in spherical/cylindrical",["0 to π","0 to 2π","−π/2 to π/2","0 to π/2"],1],
+["Spherical surface element dS_r",["r dθ dφ","r² sinθ dθ dφ","r sinθ dr dφ","r dr dθ"],1],
+["Length element along φ in spherical",["dφ","r dφ","r sinθ dφ","r cosθ dφ"],2],
+["Cross product of two parallel vectors",["maximum","1","0","|A||B|"],2],
+["A·(B×C) equals",["B·(C×A)","B·(A×C)","A×(B·C)","0 always"],0],
+["Laplacian of a scalar field gives",["vector","scalar","tensor","zero"],1],
+["Divergence of the curl of any vector field",["1","∇²A","0","∞"],2],
+["Positive Laplacian at a point means",["local maximum","local minimum","saddle","no change"],1],
+["Divergence of an incompressible fluid like water",["positive","negative","zero","infinite"],2],
+["Output waves of an antenna are",["plane","spherical","cylindrical","standing"],1],
+["Older name for an antenna",["coupler","aerial","resonator","guide"],1],
+["Coaxial cables are used below about",["35 GHz","350 GHz","3 GHz","300 MHz"],0],
+["Γ of an open-circuited line",["0","−1","1","∞"],2],
+["Current at the ends of a thin dipole",["maximum","zero","half","equal to feed"],1],
+["Charge on a bent or curved wire",["never radiates","radiates","radiates only DC","stores energy only"],1],
+// Lecture 11
+["A steradian subtends an area of",["r","r²","4πr²","2πr"],1],
+["Time-average Poynting vector",["E×H","½Re(E×H*)","Re(E·H)","|E|²/η"],1],
+["HPBW on a field pattern is taken at",["0.5","0.707","0.25","0"],1],
+["Number of E-planes of an omnidirectional (vertical dipole) antenna",["1","2","infinite","0"],2],
+["Side-lobe level a careful design aims for",["below −3 dB","below −10 dB","below −30 dB","0 dB"],2],
+["As beamwidth decreases, side lobes",["decrease","increase","vanish","stay fixed"],1],
+["Beamwidth describes the antenna's",["efficiency","resolution","polarization","impedance"],1],
+["In the Fresnel region the pattern",["is independent of distance","depends on distance","is isotropic","is zero"],1],
+["Why are e_c and e_d lumped into e_cd?",["they are equal","they cannot be measured separately","they cancel","they are zero"],1],
+["Gain (IEEE) excludes",["conduction loss","dielectric loss","mismatch and polarization loss","directivity"],2],
+["High gain goes with",["wide beam","narrow beam","high side lobes","low directivity"],1],
+["High beam efficiency is needed in",["radar and radiometry","AM broadcast","power lines","audio"],0],
+["Impedance bandwidth covers",["gain and beamwidth","input impedance and radiation efficiency","polarization","side lobes"],1],
+["Clockwise rotation of the E-field is",["left-hand","right-hand","linear","elliptical"],1],
+["Cross-polarization is",["the intended polarization","orthogonal to the intended one","circular","always zero"],1],
+["The most general polarization is",["linear","circular","elliptical","vertical"],2],
+["Lossless antenna, conjugate matched, transmit: radiated power is",["all supplied power","half of supplied power","a quarter","zero"],1],
+["Effective length of a short dipole with triangular current",["equal to physical length","half the physical length","twice","λ/2"],1],
+["Capture area =",["effective area only","effective + scattering + loss area","physical area","scattering area"],1],
+["Range of aperture efficiency",["0 to 1","1 to ∞","−1 to 1","0 to 4π"],0],
+["D_t/A_t = D_r/A_r means",["all antennas have the same D/A ratio","gain equals area","D = A","areas are equal"],0],
+["Units of RCS",["W","m² or dBsm","sr","Ω"],1],
+["RCS-reduction golden rule",["add flat plates","round corners, avoid flat and concave surfaces","use corner reflectors","increase size"],1],
+["Boltzmann constant k",["1.38×10⁻²³ J/K","6.63×10⁻³⁴ J·s","8.85×10⁻¹²","1.6×10⁻¹⁹"],0],
+["Night-sky brightness temperature",["300 K","150 K","≈ 4 K","0 K"],2],
+["An isotropic antenna sees",["only the target","the average temperature of its surroundings","0 K","the ground only"],1],
+["Slide example: half beam on 300 K ground, half on 0 K sky. T_A =",["300 K","150 K","75 K","0 K"],1],
+["RCS with transmitter and receiver at different locations",["monostatic","bistatic","backscatter","isotropic"],1],
+// Lectures 18-20
+["Near fields of an infinitesimal dipole are called",["radiating","quasistationary","TEM","cross fields"],1],
+["In the intermediate region the E-vector",["is fixed","rotates (cross field)","is zero","is radial only"],1],
+["Reactive power density falls as",["1/r","1/(kr)³","constant","r²"],1],
+["Radiated power of a dipole versus r",["falls as 1/r²","stays constant","grows","falls as 1/r"],1],
+["Maximum effective length of an infinitesimal dipole",["l/2","l","2l","λ/2"],1],
+["Cin(2π) ≈",["0.5772","1.643","2.435","73"],2],
+["Vertical dipole over PEC as kh → 0: radiated power",["half of isolated","same","twice isolated","zero"],2],
+["Rr of a monopole of length l vs dipole of length 2l",["equal","half","double","quarter"],1],
+["Horizontal dipole D₀ as kh → 0",["1.5","3","7.5(sin kh/kh)²","6.566"],2],
+["Element factor depends on",["current distribution","type and direction of the current element","array spacing","ground"],1],
+["Space factor depends on",["current distribution along the source","element type","polarization","frequency only"],0],
+["Mobile-phone monopole: desirable first resonance is",["parallel (anti-resonance)","series","none","both"],1],
+["'Scalloping' for a vertical dipole means",["fewer lobes as height grows","more lobes as height grows","null at zenith","no radiation"],1],
+["Vertical dipole over real earth has a null at the horizon because",["Rv → +1","Rv → −1","Rh → 0","D → 1"],1],
+["Earth-curvature divergence factor D is",["> 1","< 1 (spreads energy)","= 0","= 4/3"],1],
+["Usual effective-earth radius factor",["1","4/3","2","3/4"],1],
+];
+const D = [
+// Power density & directivity
+["Isotropic antenna radiates 100 W. Power density at 1 km?","W = P/(4πr²) = 100/(4π×10⁶) = 7.96×10⁻⁶ W/m²."],
+["Same antenna: radiation intensity U₀?","U₀ = P/4π = 100/4π = 7.96 W/sr."],
+["U_max = 10 W/sr, P_rad = 12.57 W. D₀?","D₀ = 4πU_max/P_rad = 4π×10/12.57 = 10 (10 dB)."],
+["Convert D = 1.5 to dB.","10 log 1.5 = 1.76 dB."],
+["Convert D = 16 dB to linear.","10^1.6 = 39.8."],
+["HPBW 20° × 20°: D₀ by Kraus (and dB)?","41,253/400 = 103 → 20.1 dB."],
+["HPBW 20° × 20°: D₀ by Tai & Pereira?","72,815/(400 + 400) = 91."],
+["Beam solid angle for D₀ = 4?","Ω_A = 4π/D₀ = π sr."],
+["Solid angle of a cap 0 ≤ θ ≤ 30° (exact)?","2π(1 − cos30°) = 0.842 sr (slide prints 0.836)."],
+["U = B₀ cosθ over the upper hemisphere: exact D₀?","4 (6.02 dB), from P_rad = πB₀."],
+// Efficiency, gain, matching
+["G = 10 dB and e_cd = 0.5. Directivity?","G = 10 linear → D = 10/0.5 = 20 (13 dB)."],
+["Rr = 50 Ω, R_L = 50 Ω. e_cd in dB?","50/100 = 0.5 = −3 dB."],
+["Z_in = 100 Ω on a 50 Ω line: Γ, VSWR, e_r?","Γ = 50/150 = 1/3; VSWR = 2; e_r = 0.889."],
+["|Γ| = 0.2: VSWR and e_r?","VSWR = 1.2/0.8 = 1.5; e_r = 1 − 0.04 = 0.96."],
+["G = 10, |Γ| = 0.2. Absolute gain?","G_abs = (1 − 0.04)×10 = 9.6."],
+["Ex 2.10: λ/2 dipole (73 Ω) on 50 Ω, D₀ = 1.697. G_abs?","|Γ| = 0.187 → e_r = 0.965 → G_abs = 1.638 (2.14 dB)."],
+["Infinitesimal dipole Rr = 0.316 Ω, R_L = 1 Ω. Efficiency?","0.316/1.316 = 0.24 (24%). Short dipoles are inefficient."],
+// Effective area
+["A_em of a λ/2 dipole at 1 GHz?","λ = 0.3 m → 1.643×0.09/(4π) = 0.0118 m² (≈ 0.13λ²)."],
+["A_em of a short dipole at 300 MHz?","λ = 1 m → 0.119 m²."],
+["A_e = 1 m² at λ = 0.1 m. Directivity?","D = 4πA_e/λ² = 4π/0.01 = 1257 (31 dB)."],
+["A_em of an isotropic antenna at 3 GHz?","λ²/4π = 0.01/4π = 7.96×10⁻⁴ m²."],
+// Regions
+["3 m dish at 10 GHz: far-field distance?","λ = 0.03 m → 2(3)²/0.03 = 600 m."],
+["2 m antenna at 150 MHz: far-field distance?","λ = 2 m → 2(2)²/2 = 4 m."],
+["Radian distance at 3 GHz?","λ = 0.1 m → 0.1/2π = 1.59 cm."],
+// Dipoles
+["Rr of an infinitesimal dipole with l = λ/100?","80π²/10⁴ = 0.079 Ω."],
+["1 cm dipole at 300 MHz: which type, and Rr?","l/λ = 0.01 ≤ 1/50 → infinitesimal; Rr = 80π²(0.01)² = 0.079 Ω."],
+["Rr of a small dipole with l = λ/10?","20π²/100 = 1.97 Ω."],
+["Same physical length: Rr of infinitesimal vs small dipole?","Small dipole Rr is ¼ (triangular current)."],
+["λ/2 dipole length at 300 MHz? Practical resonant length?","λ = 1 m → 0.5 m; practical ≈ 0.47–0.48 m."],
+["λ/4 monopole length at 900 MHz?","λ = 0.333 m → 8.3 cm."],
+["Ex 4.4: dipole length for R_in = 50 Ω (approx. formula 24.7G^2.5)?","G = 1.3259 → l = 0.422λ (exact: 0.4363λ)."],
+// Friis & link
+["Pt = 10 W, isotropic antennas, f = 3 GHz, R = 10 km. Pr?","FSPL = 20 log(4πR/λ) = 122 dB → 40 − 122 = −82 dBm."],
+["FSPL at R = 1 km, λ = 1 m?","20 log(4π×1000) = 82 dB."],
+["Distance doubles. Change in path loss?","+6 dB (power falls as 1/R²)."],
+["Gt = Gr = 20 dB, λ = 0.03 m, R = 1 km. Pr/Pt in dB?","FSPL = 112.4 dB → 40 − 112.4 = −72.4 dB."],
+["Frequency doubles, same R and gains. Pr changes by?","λ halves → −6 dB."],
+// Noise
+["T_A = 50 K, B = 10 MHz. Noise power?","1.38×10⁻²³ × 50 × 10⁷ = 6.9×10⁻¹⁵ W."],
+["T_A = 290 K, B = 1 Hz. Noise power in dBm?","kT = 4×10⁻²¹ W = −174 dBm/Hz."],
+// Polarization
+["PLF for linear antennas 30° apart (and dB)?","cos²30° = 0.75 = −1.25 dB."],
+["PLF between linear and circular?","0.5 (−3 dB)."],
+["Ex 2.11: wave along x̂, antenna along (x̂ + ŷ). PLF?","cos²45° = ½ = −3 dB."],
+// Bandwidth & dB
+["f₁ = 0.95 GHz, f₂ = 1.05 GHz. % bandwidth and Q?","BW = 10% of 1 GHz; Q = 1/0.1 = 10."],
+["713 µW in, 450 mW out. Gain in dB?","10 log(450/0.713) = 28 dB."],
+["425 mW in dBm?","10 log 425 = 26.28 dBm."],
+["−30 dBm in watts?","1 µW."],
+["10 dBd in dBi?","10 + 2.15 = 12.15 dBi."],
+// Waves & vectors
+["β at 3 GHz in free space?","λ = 0.1 m → 2π/0.1 = 62.8 rad/m."],
+["Skin depth of copper (σ = 5.8×10⁷) at 1 MHz?","1/√(πfμ₀σ) = 66 µm."],
+["Point (0, 3, 4): r, θ, φ?","r = 5, θ = cos⁻¹(4/5) = 36.87°, φ = 90°."],
+["A = 2a_x + 3a_y − 4a_z, B = −a_x − 5a_y + 6a_z. A·B and A×B?","A·B = −41; A×B = −2a_x − 8a_y − 7a_z."],
+];
+function renderOpts(id, list){
+  const el=document.getElementById(id);
+  list.forEach(([q,opts,ans],i)=>{
+    const d=document.createElement('details');
+    const o=opts.map((x,j)=>`(${'abcd'[j]}) ${x}`).join('&nbsp;&nbsp; ');
+    d.innerHTML=`<summary><b>${i+1}.</b> ${q}<br><span class="small">${o}</span></summary><div class="ans"><b>Answer: (${'abcd'[ans]})</b> ${opts[ans]}</div>`;
+    el.appendChild(d);
+  });
+}
 function render(id, list){
   const el=document.getElementById(id);
   list.forEach(([q,a],i)=>{
@@ -244,6 +402,7 @@ function render(id, list){
   });
 }
 render('mcqList',MCQ);render('setAList',A);render('setBList',B);render('setCList',C);
+renderOpts('mcq2List',M2);render('setDList',D);
 function toggleAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);}
 </script>
 </body>
